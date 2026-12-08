@@ -2,7 +2,7 @@
 
 This guide lists everything you need to build the mailboxes again from zero: parts, fabrication files, wiring, software and calibration. Read it with the main [README](README.md) (what the project is and why) and the software manual [`code/README.md`](code/README.md) (every software detail).
 
-> **Items marked `TODO (team)`** are facts that the files in this repo do not record, for example the plywood thickness or the webcam model. The team must fill them in. Everything else comes from the CAD files, the code or the photos.
+> **Items marked `TODO (team)`** are facts that the files in this repo do not record yet (the plywood and laser settings, and the magnets). Everything else comes from the CAD files, the code, the photos, or the team.
 
 ## 0. What you are building
 
@@ -20,11 +20,11 @@ This guide lists everything you need to build the mailboxes again from zero: par
 
 | Item | Qty | Used for | Source of this fact |
 |---|---|---|---|
-| Raspberry Pi with microSD and power supply, Raspberry Pi OS Bookworm or newer (Python 3.11+) | 2 | One controller per box | `code/README.md`. Model: `TODO (team)` |
+| Raspberry Pi 5 with microSD and power supply, Raspberry Pi OS Bookworm or newer (Python 3.11+) | 2 | One controller per box | Team |
 | SparkFun Pi Servo pHAT (PCA9685, I2C address `0x40`) | 1 | Drives the trapdoor and flag servos (sending Pi) | `mailbox/hardware.py`, photo `prototype-of-interior-lighting.jpg` |
 | Micro servo, 9 g (the CAD uses an MS18 9 g model) | 2 | Trapdoor and flag | `3d-print/*.f3z` reference "MS18 MIZUEI SERVO 9G" |
-| USB webcam, 1280×720 at 30 fps, manual exposure through `v4l2-ctl` | 1 | Letter camera at the top of the arch | `code/README.md`. Model: `TODO (team)` |
-| LED strip | 1 set | Even light inside the arch | Photo `final-interior-lighting-design.jpg`. Model, length and power: `TODO (team)` |
+| Webcam: any model that streams to the Raspberry Pi (shows up as `/dev/video0`). The detector was tuned at 1280×720, 30 fps, with manual exposure through `v4l2-ctl` | 1 | Letter camera at the top of the arch | Team, `code/README.md` |
+| LED strip: [this one on Amazon](https://www.amazon.com/dp/B0CDKXN3T3). Powered from the Raspberry Pi; it is on all the time while connected | 1 | Even light inside the arch | Team |
 | YHK-2822 pocket thermal printer (WalkPrint type, 384 dots = 48 mm print width, Classic Bluetooth) and paper rolls | 1 | Prints the letter in the receiving box | `code/README.md` |
 | Plywood sheets | see §2.1 | Mailbox body and bottom box | Laser file. Thickness: `TODO (team)` |
 | PLA filament (Bambu PLA Basic) | ~62 g | Flag, trapdoor rods, door hinges | `3d-print/*.gcode.3mf` |
@@ -63,7 +63,7 @@ Previews: [`parts-labeled.png`](laser-cut/parts-labeled.png), [`cut-sheets-1.png
 | Mailbox handle B | — | 12 | |
 | Platform for camera | — | 2 | Holds the webcam at the top of the arch |
 | Dangling piece to hold magnets | 1.5 × 1 | 4 | |
-| Mail flag | — | 2 | A laser-cut version; the build also has a 3D-printed flag (§2.2). Which one is on the final box: `TODO (team)` |
+| Mail flag | — | 2 | **Not used.** The final box uses the 3D-printed flag from Fusion 360 (§2.2). You can skip this part |
 
 **Material and settings:** plywood, from the store's pre-cut plywood shelf (photo `shopping-in-home-depot.jpg`), cut down in the wood shop. Thickness, laser power, speed and kerf: `TODO (team)`.
 
@@ -98,13 +98,13 @@ Everything electrical sits in the sending box, except the printer.
 |---|---|---|
 | Servo pHAT | Sending Pi's 40-pin header (I2C bus 1, address `0x40`). Enable I2C with `sudo raspi-config` → Interface Options → I2C | — |
 | Trapdoor servo | Servo pHAT **channel 12** | `[trapdoor] driver = "pca9685"`, `channel = 12`, closed 0°, open 40° |
-| Flag servo | Servo pHAT, **channel 0 or 11** (see note) | `[flag] driver = "pca9685"`, down 0°, up 90° |
+| Flag servo | Servo pHAT **channel 0** | `[flag] driver = "pca9685"`, `channel = 0`, down 0°, up 90° |
 | Webcam | Sending Pi, USB (`/dev/video0`) | `[camera] device = "/dev/video0"` |
-| LED strip | `TODO (team)`: either always on, or switched from a pHAT channel / GPIO pin | `[led] driver = "pca9685"` + `channel`, or `"gpio"` + `pin` |
+| LED strip | Power from the sending Pi. It is always on while connected; the software does not switch it | None: leave `[led]` out (it stays simulated on the dashboard) |
 | Thermal printer | Receiving Pi, Bluetooth (no cable, no pairing) | `[printer] address = "<MAC>"` |
 | VCNL4040 (optional) | Sending Pi, I2C bus 1, address `0x60` | `[door] sensor = "proximity"` |
 
-> **Flag channel note:** `code/mailbox/config.py` sets the flag on port **0** ("the user checked, 2026-12-05"). `code/README.md` says channel **11**. On the dashboard, use "Move to angle" on each port to see which servo moves, then "Save this angle".
+> **Check the ports:** on the dashboard, use "Move to angle" to see that the right servo moves, then "Save this angle".
 
 Servo angles use the SparkFun library's scale: 0° = 1.0 ms pulse, 90° = 2.0 ms, up to 135°.
 
@@ -114,10 +114,10 @@ Photos of each stage are in the main [README](README.md#2-design-process).
 
 1. **Bottom box.** Glue sides A and B to the bottom. Side B is glued "from the top of the short end" (laser file note). The trapdoor drops the cards into this box.
 2. **Mailbox body.** Stand the arch-shaped divider and doors on the mailbox bottom pieces, and bend the living-hinge cover over the arches (photo `wood-piece-assembly.jpg`).
-3. **Trapdoor.** Put the printed rod through the rod holes and connect it to the trapdoor servo, so the servo turns the flap (videos `3d-printed-rod-testing`, `trapdoor-testing`; photo `improved-rod-placement.jpg`). Exact position of the trapdoor and the servo mount: `TODO (team)`.
-4. **Doors.** Mount the doors with the printed hinges, and fit magnets on the "dangling pieces" to keep them shut. Number of hinges and magnets per door: `TODO (team)`.
+3. **Trapdoor.** Put the printed rod through the rod holes and connect it to the trapdoor servo, so the servo turns the flap (videos `3d-printed-rod-testing`, `trapdoor-testing`; photo `improved-rod-placement.jpg`). For the position of the trapdoor and the servo mount, follow the prototype: photo `improved-rod-placement.jpg` and the videos `3d-printed-rod-testing` and `trapdoor-testing` in the [README](README.md#22-3d-printed-rod-and-hinge).
+4. **Doors.** Mount each door with **one** printed hinge, and fit magnets on the "dangling pieces" to keep the doors shut. Number of magnets: `TODO (team)`. **For a new build, use two hinges per door:** one hinge is not very stable.
 5. **Camera and light.** Mount the webcam on the camera platform at the top of the arch, looking down at the trapdoor. Run the LED strip around the inside of the arch (photos `camera-placement.jpg`, `final-interior-lighting-design.jpg`). **Keep the light steady:** the detector compares every frame with a photo of the empty box.
-6. **Flag.** Fix the printed flag to the flag servo horn and mount the servo on the outside of the sending box (video `servo-flag-testing`).
+6. **Flag.** Fix the 3D-printed flag to the flag servo horn (channel 0) and mount the servo on the outside of the sending box (video `servo-flag-testing`).
 7. **Printer.** Place the thermal printer in the receiving box with room for the paper roll (the cardboard prototype showed that the cartridge needs extra space).
 8. **Electronics.** Mount the Pi and the servo pHAT behind the divider, and plan the cables and power so you can reach the Pi.
 
@@ -172,8 +172,5 @@ Full manual: [`code/README.md`](code/README.md). Short version:
 
 ## 8. Open items for the team (`TODO (team)`)
 
-- [ ] Raspberry Pi model; webcam model; LED strip model, length and power; how the LED is switched
 - [ ] Plywood thickness, laser power and speed, kerf
-- [ ] Which flag is on the final box (laser-cut or 3D-printed)
-- [ ] Trapdoor and servo position; number of hinges and magnets per door
-- [ ] Which servo pHAT port the flag uses (0 or 11), then fix the other document
+- [ ] Number of magnets per door

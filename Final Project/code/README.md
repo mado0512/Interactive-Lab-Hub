@@ -109,7 +109,7 @@ part real, give it a driver in `mailbox.toml` and restart the box:
 | Trapdoor, flag | `pca9685` channel, or `gpio` pin | "Move to angle" on the dashboard, then "Save this angle" |
 
 On the camera Pi's servo HAT the trapdoor is on channel 12 (closed 0, open 40)
-and the flag on channel 11 (down 0, up 90). Degrees are on the SparkFun servo
+and the flag on channel 0 (down 0, up 90). Degrees are on the SparkFun servo
 HAT library's scale: 0 deg is a 1.0 ms pulse, 90 deg a 2.0 ms pulse, up to
 135 deg. The flag belongs to the receiving box but is wired to the sending
 box: on the receiving box set `[flag] driver = "remote"`, and it raises the

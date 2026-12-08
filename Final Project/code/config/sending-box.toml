@@ -38,11 +38,9 @@ speed = 200                     # degrees a second (one degree every 5 ms)
 
 [flag]                          # the flag belongs to the receiving box but is wired here
 driver = "pca9685"
-channel = 0                     # CHECK: mailbox/config.py says port 0 (checked 2026-12-05);
-                                # code/README.md says channel 11. Confirm with "Move to angle".
+channel = 0                     # port 0 on the servo pHAT
 down_angle = 0
 up_angle = 90
 
-# [led]                         # CHANGE if the box switches its LED strip: "pca9685" channel or "gpio" pin.
-# driver = "pca9685"            # Leave it out if the strip is powered on all the time.
-# channel = 1
+# No [led] section: the LED strip is powered from the Pi and is always on.
+# If a later build switches the strip, add [led] with driver = "pca9685" + channel, or "gpio" + pin.
