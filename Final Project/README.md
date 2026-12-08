@@ -87,9 +87,9 @@ Receiving box  letter arrives -> print -> flag up -> "Letter collected" -> flag 
 
 We first built the mailbox from cardboard boxes. This was fast and cheap, and it let us test where each part goes: the camera, the lighting, the trapdoor, the flag and the printer. The cardboard version showed us early that we needed **extra room for the paper cartridge** of the printer.
 
-| Early interior layout | Camera placement | Prototype of interior lighting |
-|---|---|---|
-| <img src="media/photos/cardboard-prototype-early-interior-design.jpg" width="260" alt="Cardboard prototype with a card inside"> | <img src="media/photos/camera-placement.jpg" width="260" alt="Holding the webcam at the top of the arch"> | <img src="media/photos/prototype-of-interior-lighting.jpg" width="260" alt="Raspberry Pi with servo HAT, servos and breadboard"> |
+| Early interior layout | Prototype of interior lighting |
+|---|---|
+| <img src="media/photos/cardboard-prototype-early-interior-design.jpg" width="260" alt="Cardboard prototype with a card inside"> | <img src="media/photos/prototype-of-interior-lighting.jpg" width="260" alt="Raspberry Pi with servo HAT, servos and breadboard"> |
 
 | Final interior lighting (LED strips around the arch) | First letter printed | Wireless printer test |
 |---|---|---|
