@@ -18,11 +18,15 @@ Two linked mailboxes that let people exchange handwritten letters remotely. You 
 
 ## Contents of this folder
 
+> **To build the mailbox again, start with [`BUILD.md`](BUILD.md)**: bill of materials, laser-cut and 3D-print files with settings, wiring, assembly, software setup and calibration.
+
 | Folder | What is in it |
 |---|---|
-| [`code/`](code/) | The complete mailbox software (Python, runs on each Raspberry Pi). See [`code/README.md`](code/README.md) for setup, wiring and calibration. |
+| [`BUILD.md`](BUILD.md) | Step-by-step rebuild guide |
+| [`code/`](code/) | The complete mailbox software (Python, runs on each Raspberry Pi). See [`code/README.md`](code/README.md) for setup, wiring and calibration, and [`code/config/`](code/config/) for the config of each box. |
 | [`docs/`](docs/) | The project plan as a [PDF](docs/idd_fall_2026_final_project_plan.pdf) and as an [interactive web page](docs/Interactive_Mailbox_Project_Plan.html) (download it and open it in a browser; GitHub does not run HTML pages). |
 | [`laser-cut/`](laser-cut/) | The Adobe Illustrator laser-cutting file ([`Interactive_Devices_Final.ai`](laser-cut/Interactive_Devices_Final.ai)) and PNG previews of its pages. |
+| [`3d-print/`](3d-print/) | Fusion 360 designs (`.f3z`) and Bambu Studio print files (`.3mf`, `.gcode.3mf`, `.stl`) for the flag, the trapdoor rod and the door hinge. |
 | [`media/`](media/) | Photos, videos (`.mp4`, with sound) and GIF previews (play directly on this page). |
 
 > **How to watch the videos:** every GIF on this page is a silent, shortened preview. Click a GIF to open the full `.mp4` with sound, then use **View raw** / download if GitHub does not play it in the page.
@@ -119,6 +123,16 @@ Even light matters: the camera compares each frame with a saved photo of the emp
 ### 2.2 3D-printed rod and hinge
 
 The trapdoor turns on a rod driven by a servo. We 3D printed the rod and the hinges.
+
+**CAD and print files** (print settings are in [`BUILD.md` §2.2](BUILD.md#22-3d-printed-parts)):
+
+| Part | Fusion 360 design | Print files |
+|---|---|---|
+| Flag | [`flag.f3z`](3d-print/flag.f3z) | [`flag_5mm.3mf`](3d-print/flag_5mm.3mf), [`flag_5mm.stl`](3d-print/flag_5mm.stl), [`flag_5mm.gcode.3mf`](3d-print/flag_5mm.gcode.3mf) |
+| Trapdoor rod | [`trapdoor_rod.f3z`](3d-print/trapdoor_rod.f3z) | [`hingerod_X2D.gcode.3mf`](3d-print/hingerod_X2D.gcode.3mf) (rods and hinges on one plate) |
+| Door hinge | Open design: [Door Hinge on Tinkercad](https://www.tinkercad.com/things/2qb3kvPE2im-door-hinge) | [`hingerod_X2D.gcode.3mf`](3d-print/hingerod_X2D.gcode.3mf) |
+
+*The door hinge is not our design. Credit: [Door Hinge](https://www.tinkercad.com/things/2qb3kvPE2im-door-hinge) on Tinkercad.*
 
 | How the hinge was made | Printed hinges |
 |---|---|
