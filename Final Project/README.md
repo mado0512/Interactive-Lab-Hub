@@ -1,6 +1,13 @@
 # Final Project: Interactive Mailbox
 
-**Team:** Jessica, Arnav, Shifeng, and Cynthia · IDD Fall 2026
+**IDD Fall 2026 · Team:**
+
+| Name | Contact |
+|---|---|
+| Shifeng Hong | [sh2769@cornell.edu](mailto:sh2769@cornell.edu) |
+| Jessica Chon | [jc3932@cornell.edu](mailto:jc3932@cornell.edu) |
+| Arnav Whig | [aw966@cornell.edu](mailto:aw966@cornell.edu) |
+| Yujing Zhou (Cynthia) | [yz3594@cornell.edu](mailto:yz3594@cornell.edu) |
 
 Two linked mailboxes that let people exchange handwritten letters remotely. You write a card and drop it into one mailbox. A camera sees the card, takes a photo, cleans it up, and sends it over the network. The trapdoor then drops the card out of view. At the other mailbox, a small thermal printer prints the letter and a red flag goes up to say "you have mail". When the receiver collects the letter, the flag goes down.
 
@@ -34,12 +41,12 @@ The system uses two linked mailboxes. To send, the user drops in a handwritten l
 
 ### Team and roles (from the plan)
 
-| Person | Planned role |
-|---|---|
-| Jessica | 3D printing and laser cutting of the mailbox parts; the flag pole and the servo mechanism |
-| Arnav | Pi-to-Pi messaging, the flag logic, and the backup web page that shows the letter |
-| Shifeng | Camera and vision: letter capture, sender recording, facial recognition |
-| Cynthia | Lid sensor and the receiver experience: projector / printer output and clip playback |
+| Person | Contact | Planned role |
+|---|---|---|
+| Jessica Chon | [jc3932@cornell.edu](mailto:jc3932@cornell.edu) | 3D printing and laser cutting of the mailbox parts; the flag pole and the servo mechanism |
+| Arnav Whig | [aw966@cornell.edu](mailto:aw966@cornell.edu) | Pi-to-Pi messaging, the flag logic, and the backup web page that shows the letter |
+| Shifeng Hong | [sh2769@cornell.edu](mailto:sh2769@cornell.edu) | Camera and vision: letter capture, sender recording, facial recognition |
+| Yujing Zhou (Cynthia) | [yz3594@cornell.edu](mailto:yz3594@cornell.edu) | Lid sensor and the receiver experience: projector / printer output and clip playback |
 
 Integration, testing and documentation were shared by everyone.
 
