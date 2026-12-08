@@ -174,7 +174,12 @@ You can try the whole flow on a laptop without hardware. See "Try it on a laptop
 
 ## 3. Demo day
 
-We set up the mailbox for visitors on demo day. Each visitor wrote a card and posted it into the mailbox, and the mailbox ran the send flow: detect the card, take the photo, send it, and drop the card through the trapdoor.
+We set up the two mailboxes for visitors on demo day. Each visitor wrote a card and posted it into the mailbox, and the mailbox ran the send flow: detect the card, take the photo, send it, and drop the card through the trapdoor.
+
+<p align="center">
+  <img src="media/photos/demo-day-team-photo.jpg" width="450" alt="The four team members give a thumbs up behind the two wooden mailboxes on demo day"><br>
+  <sub>Our team on demo day with the two mailboxes: the receiving box with the printer (left) and the lit sending box with the camera (right). On the table are cards that visitors wrote.</sub>
+</p>
 
 <p align="center">
   <a href="media/videos/demo-day-user-testing-1.mp4"><img src="media/gifs/demo-day-user-testing-1.gif" width="560" alt="A visitor writes a card and posts it"></a><br>
